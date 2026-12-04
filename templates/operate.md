@@ -1,6 +1,6 @@
 # Operate
 
-> **Optional file:** Omit `operate.md` (and its entries in `README.md` and `zensical.toml`) for internal libraries or packages without standalone runtime operations.
+> **Optional file (deployable components only):** Omit `operate.md` (and its entries in `README.md` and `zensical.toml`) for non-deployable components—such as internal libraries, Java packages, or shared modules—without standalone runtime operations.
 
 Explain how to configure, run, access, monitor, maintain, and troubleshoot this component in operation.
 

@@ -1,6 +1,6 @@
 # snAPPdoc (Documentation Template Collection)
 
-**snAPPdoc** (*Simple Nested Application Documentation*) is a lightweight, reusable Markdown documentation template collection for software applications, microservices, web frontends, and libraries. It applies the same small, consistent set of documentation files at the application root and recursively inside every nested component—and applies those exact templates to itself—while building cleanly into a searchable static site with [Zensical](https://zensical.org/).
+**snAPPdoc** (*Simple Nested Application Documentation*) is a lightweight, reusable Markdown documentation template collection for software applications, deployable components (microservices, web frontends, CLIs), and non-deployable components (libraries, Java/Python packages, internal modules). It applies a consistent modular file set at the application root and recursively inside nested components—with optional sections for deployable-only concerns and a single-file alternative for very small components—and applies those exact templates to itself while building cleanly into a searchable static site with [Zensical](https://zensical.org/).
 
 ## System Context
 
@@ -10,7 +10,7 @@
 
 ### Setup
 
-1. Copy the applicable files from `templates/` into your repository root and/or each component directory (for example, `services/<component>/` or `libs/<library>/`), omitting optional files that do not apply.
+1. Copy the applicable files from `templates/` into your repository root and/or each component directory (for example, `services/<component>/` or `libs/<library>/`), omitting optional files and non-applicable sections (or copy `templates/single-file.md` for very small components).
 2. Replace the blockquote (`> **Example:**`) examples with your project's content and remove links to omitted optional files.
 3. Optionally copy `stylesheets/extra.css` and `javascripts/mermaid-config.js` into your project and reference them in `zensical.toml` (`extra_css`, `extra_javascript`).
 4. Enable `pymdownx.snippets` in `zensical.toml` if you embed shared diagrams (`purpose.md:system-context`) or assemble a single-page `arc42.md` view.
@@ -44,20 +44,22 @@ snAPPdoc applies its own modular documentation structure to itself (omitting non
 
 Start with the [Authoring Guide](guide.md) for the full required-vs-optional matrix, writing style, diagram conventions, and arc42 rules, then copy from [`templates/`](templates/README.md):
 
-- **Required**
-  - [Component Overview (`README.md`)](templates/README.md) — Summary, embedded System Context diagram, quick start (setup & usage), and links.
-  - [Purpose (`purpose.md`)](templates/purpose.md) — Implementation summary, goals, System Context diagram (single source of truth), and constraints.
-  - [Functionality (`functionality.md`)](templates/functionality.md) — Use cases, domain objects, and non-functional requirements.
-  - [Develop (`develop.md`)](templates/develop.md) — Local development setup, tests, linters, and contributor workflows.
-  - [Architecture (`architecture.md`)](templates/architecture.md) — Solution strategy, components, runtime, deployment, concepts, risks, and ADRs.
+- **Required** *(multi-file layout)*
+  - [Component Overview (`README.md`)](templates/README.md) — Summary, embedded System Context diagram, optional quick start (optional setup & usage), optional nested Components table, and links.
+  - [Purpose (`purpose.md`)](templates/purpose.md) — Implementation summary, goals, System Context diagram (single source of truth), and *(optional)* constraints.
+  - [Functionality (`functionality.md`)](templates/functionality.md) — Use cases, *(optional)* domain objects, and *(optional)* non-functional requirements.
+  - [Develop (`develop.md`)](templates/develop.md) — Local development setup *(optional)*, running locally *(deployable only)*, tests, linters, and contributor workflows *(optional for nested non-deployable components that inherit their parent's workflow)*.
+  - [Architecture (`architecture.md`)](templates/architecture.md) — Solution strategy, components, *(optional)* runtime, *(optional, deployable only)* deployment, *(optional)* concepts, risks, and ADRs.
+- **Alternative (Very Small Components)**
+  - [Single-File Component (`single-file.md`)](templates/single-file.md) — Compact single-file alternative to the multi-file layout for very small components (e.g., internal packages, small utility libraries, or tiny standalone helpers).
 - **Optional**
-  - [API (`api.md`)](templates/api.md) — Exposed REST, HTTP, CLI, or library interfaces.
+  - [API (`api.md`)](templates/api.md) — Exposed REST, HTTP, CLI, or public library/package interfaces.
   - [Events (`events.md`)](templates/events.md) — Produced and consumed asynchronous events.
-  - [UI (`ui.md`)](templates/ui.md) — User interfaces, routes, components, and interaction flows.
+  - [UI (`ui.md`)](templates/ui.md) — User interfaces, routes, components, and interaction flows (omit for headless services and non-deployable libraries/packages).
   - [Database (`db.md`)](templates/db.md) — Owned persistence stores, schemas, migrations, and retention.
-  - [Operate (`operate.md`)](templates/operate.md) — Runtime configuration, access, deployment lifecycle, monitoring, maintenance, troubleshooting, and runbook index.
-  - [Runbook (`runbooks/runbook.md`)](templates/runbooks/runbook.md) — Single multi-step procedure with roles, verified steps, rollback, and escalation.
-  - [Emergency (`emergency.md`)](templates/emergency.md) — System-level emergency procedures, contacts, vendor support, and emergency access.
+  - [Operate (`operate.md`)](templates/operate.md) — *(deployable only)* Runtime configuration, access, deployment lifecycle, monitoring, maintenance, troubleshooting, and runbook index.
+  - [Runbook (`runbooks/runbook.md`)](templates/runbooks/runbook.md) — *(deployable only)* Single multi-step procedure with roles, verified steps, rollback, and escalation.
+  - [Emergency (`emergency.md`)](templates/emergency.md) — *(deployable system root)* System-level emergency procedures, contacts, vendor support, and emergency access.
   - [Topic Specification (`specs/topic-spec.md`)](templates/specs/topic-spec.md) — Modular single-topic requirements with `*Why:*` and `*Validated by:*` traces.
   - [Concept (`concepts/concept.md`)](templates/concepts/concept.md) — Detailed cross-cutting concept summarized in `architecture.md`.
   - [Decision Record (`adr/NNNN-decision.md`)](templates/adr/NNNN-decision.md) — Significant architecture decision with context, alternatives, and consequences.

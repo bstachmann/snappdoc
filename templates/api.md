@@ -1,8 +1,8 @@
 # API
 
-> **Optional file:** Omit `api.md` (and its entries in `README.md` and `zensical.toml`) if this component does not expose an interface (REST, HTTP routes, CLI, or library API).
+> **Optional file:** Omit `api.md` (and its entries in `README.md` and `zensical.toml`) if this component does not expose an interface (REST, HTTP routes, CLI, or public library/package API).
 
-Briefly describe the interface(s) exposed by this component (REST, CLI, library, etc.).
+Briefly describe the interface(s) exposed by this component (REST, HTTP, CLI for deployable components; or exported packages, classes, functions, and types for non-deployable libraries and packages).
 
 > **Example:** `meter-svc` exposes a RESTful JSON API (host port `8006`) for querying TTL-cached grid power readings and diagnostics.
 
@@ -19,7 +19,7 @@ Briefly describe the interface(s) exposed by this component (REST, CLI, library,
 
 ## Payloads & Schemas
 
-Document request and response models with concise examples.
+Document request/response models (or public types, DTOs, and data structures for libraries/packages) with concise examples.
 
 > **Example:**
 >
@@ -29,7 +29,7 @@ Document request and response models with concise examples.
 
 ## Error Handling
 
-List error status codes and failure semantics.
+List error status codes, exceptions, and failure semantics.
 
 > **Example:**
 >

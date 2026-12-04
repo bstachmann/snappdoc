@@ -17,7 +17,7 @@ List the primary use cases and expected behavior.
 
 ## Domain Objects
 
-Summarize the key domain concepts and their roles.
+*(Optional — omit if this component introduces no domain objects of its own.)* Summarize the key domain concepts and their roles.
 
 > **Example:**
 >
@@ -26,7 +26,7 @@ Summarize the key domain concepts and their roles.
 ## Non-Functional Requirements
 
 <!-- --8<-- [start:non-functional-requirements] -->
-List key performance, security, and reliability expectations.
+*(Optional — omit for non-deployable components with no component-specific NFRs beyond their parent; also remove its include in `arc42.md` if used.)* List key performance, security, thread-safety, and reliability expectations.
 <!-- --8<-- [end:non-functional-requirements] -->
 
 > **Example:**

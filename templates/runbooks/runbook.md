@@ -1,6 +1,6 @@
 # <Procedure Name> — Runbook
 
-> **Optional directory/files:** Create runbooks under `runbooks/` (one procedure per file, e.g., `runbooks/rotate-db-password.md`) only for multi-step procedures that must be followed exactly: recurring maintenance, recovery, initial setup, or emergency procedures. Keep short symptom → fix hints in [Operate](../operate.md#troubleshooting) instead, and omit `runbooks/` if no such procedures exist.
+> **Optional directory/files (deployable components/systems):** Create runbooks under `runbooks/` (one procedure per file, e.g., `runbooks/rotate-db-password.md`) only for multi-step procedures that must be followed exactly: recurring maintenance, recovery, initial setup, or emergency procedures. Keep short symptom → fix hints in [Operate](../operate.md#troubleshooting) instead, and omit `runbooks/` for non-deployable components or when no such procedures exist.
 
 State what this procedure achieves and the expected outcome when finished (max 2–3 sentences).
 

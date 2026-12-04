@@ -1,6 +1,6 @@
 # UI
 
-> **Optional file:** Omit `ui.md` (and its entries in `README.md` and `zensical.toml`) if this component provides no user interface (for example, headless microservices or internal libraries).
+> **Optional file:** Omit `ui.md` (and its entries in `README.md` and `zensical.toml`) if this component provides no user interface (for example, headless microservices or non-deployable libraries and packages).
 
 Briefly describe the user interface(s) provided by this component (web routes, views, CLI screens, etc.).
 

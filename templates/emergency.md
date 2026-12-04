@@ -1,6 +1,6 @@
 # Emergency
 
-> **Optional file:** Include `emergency.md` at the system root (or at the root of each independently operated system) when the system runs in production with on-call, escalation, or vendor support arrangements. Link it prominently from the root `README.md`. Omit it for libraries and components without production operations; nested components link to the root page instead of duplicating it.
+> **Optional file (deployable system root only):** Include `emergency.md` at the system root (or at the root of each independently operated system) when the system runs in production with on-call, escalation, or vendor support arrangements. Link it prominently from the root `README.md`. Omit it for non-deployable components (libraries, packages) and components without production operations; nested components link to the root page instead of duplicating it.
 
 State the first action readers must take in an emergency (max 2 sentences). Keep this page short and scannable; link to runbooks for details.
 

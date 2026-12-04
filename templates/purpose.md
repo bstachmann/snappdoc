@@ -1,7 +1,7 @@
-# <Name> (<Micro Service|Web UI|Library|...>)
+# <Name> (<Micro Service|Web UI|Library|Package|...>)
 
 <!-- --8<-- [start:overview] -->
-Briefly describe how this component is implemented (max 2–3 sentences).
+Briefly describe how this component is implemented and whether it runs as a standalone deployable unit or is packaged inside a host component (max 2–3 sentences).
 <!-- --8<-- [end:overview] -->
 
 > **Example:** The Meter Service is a stateless Python FastAPI microservice. It polls a smart meter over local HTTP and stores 1-minute cached power snapshots in a dedicated PostgreSQL database.
@@ -20,7 +20,7 @@ List a few key goals—preferably validatable or measurable.
 ## System Context
 
 <!-- --8<-- [start:context-and-scope] -->
-Add a C4-styled Mermaid `flowchart TB` diagram with ELK layout (`layout: elk`) and a `subgraph` boundary (`c4Boundary`) separating this component from external systems. Wrap the diagram in `<!-- --8<-- [start:<name>] -->` / `<!-- --8<-- [end:<name>] -->` snippet markers (using `system-context` as the section name) so `README.md` (Overview) can include it from this single source. Use short names with `<small>[Role]</small>` subtitles (`c4System`, `c4Db`, `c4External`), omit box descriptions, keep relationship labels short, and use `<br/>` line breaks for multi-word labels to prevent overlapping text.
+Add a C4-styled Mermaid `flowchart TB` diagram with ELK layout (`layout: elk`) and a `subgraph` boundary (`c4Boundary`) separating this component from external systems—or, for a non-deployable component (such as a library or Java package), showing its enclosing host/parent component and immediate callers or collaborators (`c4Component`, `c4Container`). Wrap the diagram in `<!-- --8<-- [start:<name>] -->` / `<!-- --8<-- [end:<name>] -->` snippet markers (using `system-context` as the section name) so `README.md` (Overview) can include it from this single source. Use short names with `<small>[Role]</small>` subtitles (`c4System`, `c4Container`, `c4Component`, `c4Db`, `c4External`), omit box descriptions, keep relationship labels short, and use `<br/>` line breaks for multi-word labels to prevent overlapping text.
 
 List one bullet point per interaction below the diagram.
 <!-- --8<-- [end:context-and-scope] -->
@@ -59,7 +59,7 @@ List one bullet point per interaction below the diagram.
 ## Constraints
 
 <!-- --8<-- [start:constraints] -->
-List external constraints imposed on this component (e.g., hardware, platform, language, security, deployment). Include only constraints that cannot easily be changed for reasons outside this component, and name or link the reason for each.
+*(Optional for non-deployable components with no constraints beyond their parent; omit this section and its include in `arc42.md` if none apply.)* List external constraints imposed on this component (e.g., hardware, platform, language, security, deployment). Include only constraints that cannot easily be changed for reasons outside this component, and name or link the reason for each.
 <!-- --8<-- [end:constraints] -->
 
 > **Example:**

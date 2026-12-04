@@ -1,14 +1,14 @@
 # snAPPdoc (Documentation Template Collection)
 
 <!-- --8<-- [start:overview] -->
-**snAPPdoc** (*Simple Nested Application Documentation*) is a lightweight, reusable Markdown documentation template collection with companion Zensical theme and Mermaid rendering enhancements. It provides a consistent set of modular documentation files that apply recursively at the application root and inside every nested component (`services/`, `libs/`, etc.) without custom generators or heavyweight tooling.
+**snAPPdoc** (*Simple Nested Application Documentation*) is a lightweight, reusable Markdown documentation template collection with companion Zensical theme and Mermaid rendering enhancements. It provides a consistent set of modular documentation files that apply recursively at the application root and inside every nested component—both deployable (`services/`, `apps/`) and non-deployable (`libs/`, `packages/`)—plus a compact single-file alternative for very small components, without custom generators or heavyweight tooling.
 <!-- --8<-- [end:overview] -->
 
 ## Goals
 
 <!-- --8<-- [start:goals] -->
-- **Consistent nested structure:** Enable teams to document both top-level systems and every nested service, frontend, or library with the same predictable file layout.
-- **Zero empty boilerplate:** Keep documentation lean by separating 5 required core files from optional files that are omitted whenever they do not apply.
+- **Consistent nested structure:** Enable teams to document top-level systems alongside both deployable nested components (microservices, frontends) and non-deployable ones (libraries, packages, modules) using the same predictable taxonomy.
+- **Zero empty boilerplate:** Keep documentation lean by separating core templates from optional files, marking deployable-only sections optional for non-deployable components, and offering a single-file alternative (`single-file.md`) for very small components.
 - **Single source of truth:** Eliminate prose and diagram drift across component overviews (`README.md`), modular pages, and single-page [arc42](https://arc42.org/) views through reusable snippet markers.
 - **Readable everywhere:** Ensure every page renders cleanly as raw Markdown on GitHub and in VS Code while building with zero warnings into a searchable static site using [Zensical](https://zensical.org/).
 - **Readable C4 diagrams in light and dark mode:** Deliver legible, non-overlapping architecture diagrams with consistent C4 styling across both light and dark themes.

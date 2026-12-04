@@ -5,7 +5,7 @@ snAPPdoc provides copy-ready Markdown templates, authoring conventions, and Zens
 ## Use Cases
 
 <!-- --8<-- [start:use-cases] -->
-- **Bootstrap System & Component Documentation:** An author copies the required templates (and only the optional templates that apply) into a repository root and each nested component folder, replacing blockquote examples with real content.
+- **Bootstrap System & Component Documentation:** An author copies the required templates (and only the optional templates and sections that apply) into a repository root and each nested deployable or non-deployable component folder, or uses the single-file template (`single-file.md`) for very small components, replacing blockquote examples with real content.
 - **Maintain Single-Source Diagrams & Architecture Views:** An author defines the System Context diagram once in `purpose.md` and narrative sections across `purpose.md`, `functionality.md`, `architecture.md`, and `glossary.md`, reusing them automatically in `README.md` and an optional single-page [arc42](arc42.md) view via snippet markers.
 - **Author Modular Specifications:** An author splits testable requirements, rationales, and test validation traces into small single-topic files under `specs/` and links them from narrative and reference pages.
 - **Document Operations, Governance & Team Organization:** An author records step-by-step runbooks, emergency contacts, compliance traceability, stakeholders, team responsibilities, detailed concepts, and decision records in optional files linked from the core pages.
@@ -16,7 +16,7 @@ snAPPdoc provides copy-ready Markdown templates, authoring conventions, and Zens
 ## Domain Objects
 
 - **Documentation Template:** A copy-ready Markdown blueprint under `templates/` containing section structure, named snippet markers, and blockquote (`> **Example:**`) illustrations.
-- **Component Documentation Set:** The concrete set of required (`README.md`, `purpose.md`, `functionality.md`, `develop.md`, `architecture.md`) and applicable optional files documenting one system or nested component.
+- **Component Documentation Set:** The concrete set of core (`README.md`, `purpose.md`, `functionality.md`, `develop.md`, `architecture.md`) and applicable optional files—or a single-file document created from `single-file.md`—documenting one system or nested component (deployable or non-deployable).
 - **Topic Specification:** A focused Markdown file under `specs/` capturing testable requirements, constraints, `*Why:*` rationales, and `*Validated by:*` relative test links.
 - **Runbook:** A Markdown file under `runbooks/` describing one multi-step operational procedure with verified steps, rollback, and escalation.
 - **Decision Record:** A Markdown file under `adr/` capturing the context, decision, alternatives, and consequences of one significant architecture decision.

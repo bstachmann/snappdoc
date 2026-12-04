@@ -4,22 +4,23 @@ Each template includes short illustrative examples formatted as Markdown blockqu
 
 ## Required vs. Optional Files
 
-Only copy the template files that apply to a component. **Do not create empty or *"Not applicable"* placeholder files** for optional sections a component does not have, and omit non-applicable entries from the component's `README.md` and `zensical.toml`.
+Only copy the template files that apply to a component. **Do not create empty or *"Not applicable"* placeholder files** for optional files or sections a component does not have, and omit non-applicable entries from the component's `README.md` and `zensical.toml`. For very small components, use the single-file alternative (`single-file.md`) instead of the multi-file layout.
 
 | Template File | Status | When to Include / Omit |
 | :--- | :--- | :--- |
-| `README.md` | **Required** | Overview, embedded System Context diagram, quick start (setup & usage), optional nested Components table, and links to the component's included docs. |
-| `purpose.md` | **Required** | Purpose, goals, System Context diagram (single source of truth), and external constraints. |
-| `functionality.md` | **Required** | Consumer-facing capabilities, use cases, domain objects, and non-functional requirements. |
-| `develop.md` | **Required** | Local development setup, running locally, tests, linters, and contributor workflows. |
-| `architecture.md` | **Required** | Solution strategy, components, runtime, deployment, cross-cutting concepts, risks, and architecture decisions. |
-| `api.md` | **Optional** | Include if the component exposes an interface (REST, HTTP routes, CLI, or library API); omit if none. |
+| `README.md` | **Required** *(multi-file)* | Overview, embedded System Context diagram, optional quick start (optional setup & usage), optional nested Components table, and links to the component's included docs. |
+| `purpose.md` | **Required** *(multi-file)* | Purpose, goals, System Context diagram (single source of truth), and *(optional)* external constraints. |
+| `functionality.md` | **Required** *(multi-file)* | Consumer-facing capabilities, use cases, *(optional)* domain objects, and *(optional)* non-functional requirements. |
+| `develop.md` | **Required** *(optional for nested non-deployable)* | Local development setup *(optional)*, running locally *(deployable only)*, tests, linters, and *(optional)* contributor workflows; omit for nested non-deployable components that inherit all setup, build, and test steps from their parent. |
+| `architecture.md` | **Required** *(multi-file)* | Solution strategy, components, *(optional)* runtime, *(optional, deployable only)* deployment, *(optional)* cross-cutting concepts, risks, and architecture decisions. |
+| `single-file.md` | **Alternative** *(very small components)* | Compact single-file alternative to the multi-file layout for very small components (e.g., internal Java/Python packages, small utility libraries, or tiny standalone helpers); copy as `<component>/README.md` or `<component>.md`. |
+| `api.md` | **Optional** | Include if the component exposes an interface (REST, HTTP routes, CLI, or public library/package API); omit if none. |
 | `events.md` | **Optional** | Include if the component produces or consumes asynchronous events (message broker topics, webhooks, SSE); omit for synchronous-only components. |
-| `ui.md` | **Optional** | Include if the component provides a user interface (web views, CLI screens); omit for headless microservices and internal libraries. |
-| `db.md` | **Optional** | Include if the component owns a persistence store / database; omit for stateless components or libraries without owned tables. |
-| `operate.md` | **Optional** | Include if the component is deployed and operated at runtime (configuration, access, lifecycle, monitoring, maintenance, troubleshooting, runbook index); omit for internal libraries without runtime operations. |
-| `runbooks/*.md` | **Optional** | Include one file per multi-step procedure (from `runbooks/runbook.md`) for recurring maintenance, recovery, initial setup, or emergencies; index them in `operate.md`. |
-| `emergency.md` | **Optional** | Include at the system root when the system runs in production with on-call, escalation, or vendor support; link it prominently from the root `README.md`. |
+| `ui.md` | **Optional** | Include if the component provides a user interface (web views, CLI screens); omit for headless microservices and non-deployable libraries/packages. |
+| `db.md` | **Optional** | Include if the component owns a persistence store / database; omit for stateless components or non-deployable packages/libraries without owned tables. |
+| `operate.md` | **Optional** *(deployable only)* | Include if the component is deployed and operated at runtime (configuration, access, lifecycle, monitoring, maintenance, troubleshooting, runbook index); omit for non-deployable libraries and packages. |
+| `runbooks/*.md` | **Optional** *(deployable only)* | Include one file per multi-step procedure (from `runbooks/runbook.md`) for recurring maintenance, recovery, initial setup, or emergencies; index them in `operate.md` and omit for non-deployable components. |
+| `emergency.md` | **Optional** *(deployable system root)* | Include at the system root when the system runs in production with on-call, escalation, or vendor support; link it prominently from the root `README.md` and omit for non-deployable components. |
 | `specs/*.md` | **Optional** | Include modular single-topic specifications (from `specs/topic-spec.md`) when the component has detailed testable requirements and validation traces beyond shared specs. |
 | `concepts/*.md` | **Optional** | Include one file per cross-cutting concept (from `concepts/concept.md`) that needs more than a short subsection in `architecture.md`. |
 | `adr/*.md` | **Optional** | Include one record per significant decision (from `adr/NNNN-decision.md`) that is costly to reverse, needed external approval, or involved evaluating alternatives. |
@@ -31,6 +32,29 @@ Only copy the template files that apply to a component. **Do not create empty or
 | `legacy.md` | **Optional** | Include when decommissioned predecessor systems left archived data, backups, or knowledge that must remain accessible. |
 
 ## Authoring Guidelines
+
+### Deployable vs. Non-Deployable Components
+
+Nested components fall into two categories with different documentation needs:
+
+- **Deployable components** (microservices, web frontends, standalone applications, workers, CLI tools) are built, installed/configured, deployed, and operated independently.
+- **Non-deployable components** (internal libraries, Java/Python/TypeScript packages, shared modules) are compiled or bundled into a host component and have no standalone setup/installation, local server runtime, deployment topology, or runtime operations.
+
+For non-deployable components, omit deployable-only files (`operate.md`, `runbooks/`, `emergency.md`, and usually `ui.md`) as well as sections inside core templates that do not apply:
+
+- **`README.md`:** Omit `Quick Start → Setup` (when no standalone installation exists, place usage snippets directly under `Quick Start`, or omit `Quick Start` entirely for purely internal modules).
+- **`develop.md`:** Omit the entire file if the component inherits all toolchain, setup, build, and test steps from its parent; otherwise omit `Prerequisites & Local Setup`, `Running Locally`, and `Workflow & Conventions` as applicable.
+- **`architecture.md`:** Omit `Deployment` (and omit `Runtime`, `Concepts`, `Risks`, `Architecture Decisions`, or `Domain objects` when trivial or inherited from the parent).
+- **`purpose.md` & `functionality.md`:** Show the enclosing host component and callers/collaborators in `System Context`, and omit `Constraints`, `Domain Objects`, or `Non-Functional Requirements` when none apply beyond the parent.
+
+In a parent `README.md` (**Components** table), state each nested component's type and whether it is deployable or non-deployable (noting deployment order for deployable components and the host component for non-deployable ones).
+
+### Single-File Alternative (`single-file.md`)
+
+- For very small components—especially small Java packages, utility libraries, internal modules, or tiny standalone helpers where the multi-file layout would create several minimal files—copy `templates/single-file.md` as `<component>/README.md` (or `<component>.md` inside a grouping folder) instead of using multiple files.
+- Omit any optional section in `single-file.md` that does not apply (for non-deployable components, typically `Quick Start → Setup`, `Architecture → Deployment`, `Operate`, and `Develop` if inherited from the parent).
+- Link single-file components alongside multi-file siblings in the parent `README.md` (**Components** table) and `zensical.toml`.
+- Split into the standard multi-file structure once the file grows past roughly 150–200 lines or needs dedicated `api.md`, `db.md`, `operate.md`, `specs/`, `runbooks/`, or `arc42.md` pages. Because `single-file.md` mirrors the multi-file section structure, migrating later requires no rewriting.
 
 ### Writing Style
 
@@ -87,4 +111,4 @@ Only copy the template files that apply to a component. **Do not create empty or
 
 - When a single-document architecture view following the 12 numbered **arc42** headings is required, copy `templates/arc42.md` (adjusting `services/<component>/` to root-relative filenames such as `purpose.md:overview` for top-level project documentation).
 - Beyond the short arc42 introduction and CC BY-SA 4.0 attribution notice at the top, `arc42.md` must contain **only the numbered arc42 headings and `pymdownx.snippets` (`--8<--`) include directives** (plus the optional *Target Architecture & Roadmap* subheading under section 11)—no standalone architecture prose of its own—so all content remains maintained in a single source of truth across `purpose.md`, `functionality.md`, `architecture.md`, and `glossary.md`.
-- Preserve the named `<!-- --8<-- [start:...] -->` / `<!-- --8<-- [end:...] -->` markers defined in the templates (`overview`, `goals`, `context-and-scope`, `constraints`, `use-cases`, `non-functional-requirements`, `solution-strategy`, `components`, `runtime`, `deployment`, `concepts`, `risks`, `target-architecture` (optional), `architecture-decisions`, `glossary`), and use explicit file paths on cross-section links (e.g., `architecture.md#architecture-decisions` instead of `#architecture-decisions`) so links remain valid in both the modular pages and `arc42.md`.
+- Preserve the named `<!-- --8<-- [start:...] -->` / `<!-- --8<-- [end:...] -->` markers defined in the templates (`overview`, `goals`, `context-and-scope`, `constraints`, `use-cases`, `non-functional-requirements`, `solution-strategy`, `components`, `runtime`, `deployment`, `concepts`, `risks`, `target-architecture`, `architecture-decisions`, `glossary`), remove the heading and include from `arc42.md` for any optional section or file omitted (such as `deployment` for non-deployable components, `target-architecture`, or `glossary`), and use explicit file paths on cross-section links (e.g., `architecture.md#architecture-decisions` instead of `#architecture-decisions`) so links remain valid in both the modular pages and `arc42.md`.

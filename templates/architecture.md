@@ -57,7 +57,7 @@ Describe each component briefly. And link to its implementation (e.g. python cla
 
 ### Domain objects
 
-Describe each domain object briefly. Link to its implementation (e.g., Python class or [Database](db.md) model, if applicable) and relevant `specs/` files for detailed constraints.
+*(Optional — omit if this component defines no domain objects of its own.)* Describe each domain object briefly. Link to its implementation (e.g., Python/Java class or [Database](db.md) model, if applicable) and relevant `specs/` files for detailed constraints.
 
 > **Example:**
 >
@@ -67,7 +67,7 @@ Describe each domain object briefly. Link to its implementation (e.g., Python cl
 ## Runtime
 
 <!-- --8<-- [start:runtime] -->
-Add a Mermaid `sequenceDiagram` (short labels with `<br/>` line breaks for multi-word messages and participants) and brief notes covering the main runtime flows.
+*(Optional — omit for simple non-deployable components such as stateless utility libraries whose runtime flow is trivial; also remove its include in `arc42.md` if used.)* Add a Mermaid `sequenceDiagram` (short labels with `<br/>` line breaks for multi-word messages and participants) and brief notes covering the main runtime flows.
 <!-- --8<-- [end:runtime] -->
 
 > **Example:**
@@ -87,7 +87,7 @@ Add a Mermaid `sequenceDiagram` (short labels with `<br/>` line breaks for multi
 ## Deployment
 
 <!-- --8<-- [start:deployment] -->
-Add a C4-styled Mermaid `flowchart TB` diagram with ELK layout (`layout: elk`) showing runtime containers and deployment-node `subgraph` boundaries (`c4Boundary`, `c4Container`, `c4Db`, `c4External`), using `<br/>` line breaks for multi-word labels, plus brief deployment notes.
+*(Optional — deployable components only. Omit this section—and its include in `arc42.md`, if used—for non-deployable components such as libraries or internal packages packaged into a host component.)* Add a C4-styled Mermaid `flowchart TB` diagram with ELK layout (`layout: elk`) showing runtime containers and deployment-node `subgraph` boundaries (`c4Boundary`, `c4Container`, `c4Db`, `c4External`), using `<br/>` line breaks for multi-word labels, plus brief deployment notes.
 <!-- --8<-- [end:deployment] -->
 
 > **Example:**
@@ -113,7 +113,7 @@ Add a C4-styled Mermaid `flowchart TB` diagram with ELK layout (`layout: elk`) s
 ## Concepts
 
 <!-- --8<-- [start:concepts] -->
-Add a short subsection for each relevant cross-cutting concept (e.g., caching, error handling, logging, security, i18n, data quality, testing). When a concept needs more than a few paragraphs, move the details to `concepts/<topic>.md` (see `concepts/concept.md` template) and keep a 1–2 sentence summary with a link here.
+*(Optional — omit if no component-specific cross-cutting concepts apply beyond the parent; also remove its include in `arc42.md` if used.)* Add a short subsection for each relevant cross-cutting concept (e.g., caching, error handling, logging, security, i18n, data quality, testing). When a concept needs more than a few paragraphs, move the details to `concepts/<topic>.md` (see `concepts/concept.md` template) and keep a 1–2 sentence summary with a link here.
 <!-- --8<-- [end:concepts] -->
 
 > **Example:**
@@ -129,7 +129,7 @@ Add a short subsection for each relevant cross-cutting concept (e.g., caching, e
 ## Risks
 
 <!-- --8<-- [start:risks] -->
-Numbered list of risks ordered by importance (`harm × likelihood`), including mitigations.
+*(Optional — omit if this component introduces no notable risks beyond its parent; also remove its include in `arc42.md` if used.)* Numbered list of risks ordered by importance (`harm × likelihood`), including mitigations.
 <!-- --8<-- [end:risks] -->
 
 > **Example:**
@@ -150,7 +150,7 @@ Numbered list of risks ordered by importance (`harm × likelihood`), including m
 ## Architecture Decisions
 
 <!-- --8<-- [start:architecture-decisions] -->
-List component-specific architecture decisions and their rationale. For decisions that need context, alternatives, and consequences, create a record under `adr/` (see `adr/NNNN-decision.md` template) and keep a one-line summary with a link here.
+*(Optional — omit if this component has no component-specific decisions beyond its parent; also remove its include in `arc42.md` if used.)* List component-specific architecture decisions and their rationale. For decisions that need context, alternatives, and consequences, create a record under `adr/` (see `adr/NNNN-decision.md` template) and keep a one-line summary with a link here.
 <!-- --8<-- [end:architecture-decisions] -->
 
 > **Example:**

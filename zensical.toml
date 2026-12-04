@@ -63,6 +63,7 @@ nav = [
     { "Stakeholders (Optional)" = "templates/stakeholders.md" },
     { "Team (Optional)" = "templates/team.md" },
     { "Legacy Systems (Optional)" = "templates/legacy.md" },
+    { "Single-File Component (Alternative)" = "templates/single-file.md" },
   ] },
 ]
 
